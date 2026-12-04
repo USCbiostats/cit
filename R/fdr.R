@@ -150,6 +150,16 @@ fdr.cit = function( cit.perm.list, cl=.95, c1=NA ){
 			perml[[ j ]][ i, ] = cit.perm.list[[ i ]][ j+1, ]
 		}
 	}
+	## missing component p-values (an unestimable test, e.g. a constant instrument) count as 1, observed and
+	## permuted alike, so the test is not called and the rejection counts stay defined (3.1.1)
+	isna = is.na( obs[, pnms, drop=FALSE ] )
+	miss = which( rowSums( isna ) > 0 )
+	if( length( miss ) ) warning( sprintf( "fdr.cit: %d test(s) with missing component p-values (%s) treated as p = 1 and not called.",
+		length( miss ), paste( miss[ seq_len( min( 10, length( miss ) ) ) ], collapse=", " ) ), call.=FALSE )
+	for( pnm in pnms ) obs[ is.na( obs[, pnm ] ), pnm ] = 1
+	for( perm in 1:nperm ){
+		for( pnm in pnms ) perml[[ perm ]][ is.na( perml[[ perm ]][, pnm ] ), pnm ] = 1
+	}
 	## set 0 p-values to 1e-16
 	for( pnm in pnms ) obs[, pnm ] = ifelse( obs[, pnm ] < 1e-16, 1e-16, obs[, pnm ] )
 	for( perm in 1:nperm ){
@@ -172,6 +182,7 @@ fdr.cit = function( cit.perm.list, cl=.95, c1=NA ){
 	}
 
 	fdrmat[ , pnms  ] = obs[, pnms ]
+	fdrmat[ , pnms  ][ isna ] = NA                       # report missing p-values as missing
 
 	# make each component q-value monotone in its p-value
 	for( pind in 1:length(pnms) ){
