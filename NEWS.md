@@ -1,3 +1,14 @@
+# cit 3.1.1
+
+## Bug fixes
+
+* `fdr.cit()` no longer stops with "missing value where TRUE/FALSE needed" when a test has a
+  missing component p-value (for example an unestimable CIT with a constant instrument). Missing
+  component p-values, observed or permuted, are counted as 1, so the test is not called
+  (`q.cit = 1`, `p.cit.cal = 1`) and the other tests in the family get their q-values. A warning
+  names the tests with missing observed p-values, and the returned component p-values stay
+  missing. Inherited from 2.3.2.
+
 # cit 3.1.0
 
 ## Changes in results
