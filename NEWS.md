@@ -1,3 +1,10 @@
+# cit 3.1.3
+
+## Documentation
+
+* The package is archived on Zenodo: `citation("cit")` and the README give the DOI
+  (10.5281/zenodo.24952763, which covers all releases). The code is the same as 3.1.2.
+
 # cit 3.1.2
 
 ## New features
