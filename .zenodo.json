@@ -1,0 +1,22 @@
+{
+  "title": "cit: Causal Inference Test",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Millstein, Joshua",
+      "orcid": "0000-0001-7961-8943"
+    },
+    {
+      "name": "Ye, Mingzhi"
+    }
+  ],
+  "license": "artistic-2.0",
+  "keywords": ["mediation", "causal inference", "instrumental variable", "genomics", "false discovery rate", "R package"],
+  "related_identifiers": [
+    {
+      "identifier": "10.1093/bioinformatics/btw135",
+      "relation": "isDocumentedBy",
+      "scheme": "doi"
+    }
+  ]
+}
