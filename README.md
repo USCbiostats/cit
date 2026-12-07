@@ -1,5 +1,7 @@
 # cit: Causal Inference Test
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24952763.svg)](https://doi.org/10.5281/zenodo.24952763)
+
 The causal inference test (CIT) is a hypothesis test for mediation: whether a
 potential mediator G (for example gene expression or DNA methylation) carries
 part of a known causal effect of an instrumental variable L (for example a DNA
@@ -16,11 +18,24 @@ values with confidence intervals when many tests are run.
 ## Installation
 
 ```r
-# CRAN release
+# CRAN release (2.3.2)
 install.packages("cit")
 # development version
 remotes::install_github("USCbiostats/cit")
+# a specific GitHub release
+remotes::install_github("USCbiostats/cit@v3.1.2")
 ```
+
+## Citing cit
+
+Releases on GitHub are archived on Zenodo. To cite the software, use the DOI of the release you used,
+for example
+
+Millstein J, Ye M (2026). cit: Causal Inference Test, version 3.1.2. Zenodo.
+[doi:10.5281/zenodo.24952764](https://doi.org/10.5281/zenodo.24952764)
+
+The DOI [10.5281/zenodo.24952763](https://doi.org/10.5281/zenodo.24952763) covers all releases
+and resolves to the latest. `citation("cit")` also lists the papers below.
 
 ## References
 
