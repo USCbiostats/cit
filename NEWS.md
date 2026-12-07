@@ -1,3 +1,26 @@
+# cit 3.1.2
+
+## New features
+
+* `fdr.q.para()` returns confidence limits with `ci = TRUE` (a data frame with `q`, `q.ll`
+  and `q.ul`). They use the log-scale variance of `fdr.od()` (Millstein and Volfson 2013)
+  without its permutation terms, since the parametric estimator has no permutation count; an
+  over-dispersion parameter, `od` (default 1, independent tests), can be supplied but not
+  estimated. The default, `ci = FALSE`, returns the q-values as before.
+
+## Changes
+
+* `fdr.q.para()` constrains pi0 to [0.5, 1], as `fdr.od()` does; before, it was only kept
+  at 0.5 or more. pi0 exceeds 1 only when the FDR estimate is already above 1, so no q-value
+  changes.
+
+## Documentation
+
+* `fdr.q.para()` and `fdr.q.perm()`: removed the statements that `fdr.cit()` uses them.
+  Since 2.2, `fdr.cit()` estimates every component FDR, and the omnibus q-value, from the
+  permuted results with `fdr.od()`. `fdr.q.para()` is now described as a parametric version
+  of the Millstein and Volfson (2013, 2022) estimator, and the 2022 fdrci paper is cited.
+
 # cit 3.1.1
 
 ## Bug fixes

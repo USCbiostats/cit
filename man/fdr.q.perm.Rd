@@ -4,7 +4,7 @@
   Nonparametric permutation-based tail-area FDR Values, q-values
 }
 \description{
-   Given a vector of p-values, this function uses fdr.od() to compute tail-area FDR to assign q-values, minimum tail-area FDR, for each p-value. This function is used by the function fdr.cit to generate q-values for the three component tests, TassocL, TassocGgvnL, and GassocLgvnT.
+   Given a vector of p-values, this function uses fdr.od() to compute tail-area FDR to assign q-values, minimum tail-area FDR, for each p-value. fdr.cit calls fdr.od directly rather than through this function.
 }
 \usage{
    fdr.q.perm( obs.p, perml, pname, ntests, cl=.95, od=NA )
@@ -39,7 +39,7 @@
 \references{
  Millstein J, Chen GK, Breton CV. 2016. cit: hypothesis testing software for mediation analysis in genomic applications. Bioinformatics. btw135.
  Millstein J, Volfson D. 2013. Computationally efficient permutation-based confidence interval estimation for tail-area FDR. Frontiers in Genetics | Statistical Genetics and Methodology 4(179):1-11.
- Storey DJ, Tibshirani R. 2003. Statistical significance for genomewide studies. PNAS 100(16):9440-9445.
+ Storey JD, Tibshirani R. 2003. Statistical significance for genomewide studies. PNAS 100(16):9440-9445.
 }
 \author{
   Joshua Millstein

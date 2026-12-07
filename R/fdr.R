@@ -1,4 +1,4 @@
-## FDR helpers. fdr.od, iuq, fdr.q.perm and fdr.q.para are unchanged from cit 2.3.2;
+## FDR helpers. fdr.od, iuq and fdr.q.perm are unchanged from cit 2.3.2; fdr.q.para has confidence limits (3.1.2);
 ## fdr.cit is generalised below.
 
 # fdr function w/ overdispersion parameter
@@ -90,30 +90,37 @@ fdr.q.perm = function(obs.p, perml, pname, ntests, cl=.95, od=NA){
 } # End fdr.q.perm
 
 
-# Millstein FDR (2013) parametric estimator, gives q-values
-fdr.q.para = function( pvals ){
+# parametric version of the Millstein and Volfson (2013) tail-area FDR estimator: m*p replaces the permutation mean; gives q-values. Not used by fdr.cit.
+fdr.q.para = function( pvals, ci = FALSE, cl = .95, od = 1 ){
 	# set q.value to minimum FDR for that p-value or larger p-values
+	z_ = qnorm( 1 - (1 - cl)/2 )
 	m = length( pvals )
 	new.order = order(pvals)
 	po = pvals[new.order]
-	qvals = rep(NA, m)
+	qvals = matrix( NA, nrow=m, ncol=3 )      # q, lower and upper confidence limits
 	for( tst in 1:m ){
 		thresh = po[ tst ]
-		if( thresh > .99 ) qvals[ tst ] = 1
+		if( thresh > .99 ) qvals[ tst, ] = 1
 		if( thresh < 1 ){
 			S = sum( pvals <= thresh )
 			Sp = m * thresh
 			prod1 = Sp / S
-			prod2 = (1 - S/m) / (1 - Sp/m) 
+			prod2 = (1 - S/m) / (1 - Sp/m)
 			prod2 = ifelse(is.na(prod2), .5, prod2)
 			prod2 = ifelse(prod2 < .5, .5, prod2)
-			qvals[ tst ] = prod1 * prod2
+			prod2 = ifelse(prod2 > 1, 1, prod2)     # pi0 in [.5, 1], as in fdr.od (3.1.2)
+			fdr = prod1 * prod2
+			# variance of log FDR as in fdr.od without its permutation terms: m*thresh has no sampling error (3.1.2)
+			s2fdr = ( 1/S + 1/max( m - S, 1 ) ) * od
+			qvals[ tst, ] = exp( log( fdr ) + c( 0, -1, 1 ) * z_ * sqrt( s2fdr ) )
 		} # End if thresh
-		qvals[ 1:tst ] = ifelse( qvals[ 1:tst ] > qvals[ tst ], qvals[ tst ], qvals[ 1:tst ] )
+		aa = qvals[ 1:tst, 1 ] > qvals[ tst, 1 ]
+		for( k in 1:3 ) qvals[ 1:tst, k ] = ifelse( aa, qvals[ tst, k ], qvals[ 1:tst, k ] )
 	} # End for tst
-	qvals1 = qvals[order(new.order)]
+	qvals1 = qvals[ order(new.order), , drop=FALSE ]
 	qvals1 = ifelse(qvals1 > 1, 1, qvals1)
-	return( qvals1 )
+	if( !ci ) return( qvals1[, 1 ] )
+	return( data.frame( q = qvals1[, 1 ], q.ll = qvals1[, 2 ], q.ul = qvals1[, 3 ] ) )
 } # End fdrpara
 
 
