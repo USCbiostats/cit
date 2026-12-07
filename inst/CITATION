@@ -36,3 +36,18 @@ bibentry(
   header = "Use this if you are using the CRAN version of cit:"
 )
 
+bibentry(
+  bibtype = "Manual",
+  title = "{{cit: Causal Inference Test}}",
+  author = c(
+    person("Joshua", "Millstein", email = "joshua.millstein@usc.edu",
+      role = c("aut", "cre"), comment = c(ORCID="0000-0001-7961-8943")),
+    person("Mingzhi", "Ye", role = "aut")
+    ),
+  year = year,
+  note = note,
+  organization = "Zenodo",
+  doi = "10.5281/zenodo.24952763",
+  header = "Use this if you are using a GitHub release of cit (3.1.2 or later). The DOI covers all archived releases; the Zenodo record also gives a DOI for each release:"
+)
+
