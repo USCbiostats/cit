@@ -18,7 +18,7 @@ values with confidence intervals when many tests are run.
 ## Installation
 
 ```r
-# CRAN release (2.3.2)
+# CRAN release (3.1.3)
 install.packages("cit")
 # development version
 remotes::install_github("USCbiostats/cit")
